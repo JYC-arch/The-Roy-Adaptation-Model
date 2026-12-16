@@ -7,15 +7,15 @@
   <meta name="description" content="Roy 適應模式五大主題詳解：系統邊界、刺激與適應層級、個體及群體因應過程、四種適應模式、行為輸出與動態回饋。">
   <title>把一個人，放回整體裡｜Roy 適應模式互動導讀</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23214e43'/%3E%3Ccircle cx='32' cy='32' r='21' stroke='%23eae9d8' fill='none' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%239cc6b4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="content.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="content.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#explore">跳至互動導讀</a>
   <header class="site-header wrap">
     <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">◎</span><span>護理理論 <b>・</b> 互動筆記</span></a>
-    <nav aria-label="主要導覽"><a href="#explore">讀圖</a><a href="#theory">詳解</a><a href="#case">案例</a><button class="text-button" data-open-script>完整文字 ↗</button></nav>
+    <nav aria-label="主要導覽"><a href="#explore">讀圖</a><a href="#guide-4">四種模式</a><a href="#case">案例</a><button class="text-button" data-open-script>完整文字 ↗</button></nav>
   </header>
   <main>
     <section class="hero wrap">
@@ -40,43 +40,39 @@
                 <button class="hotspot" style="--x:54%;--y:7%" data-step="0" aria-label="系統邊界與整體歸趨">1</button>
                 <button class="hotspot" style="--x:16%;--y:29%" data-step="1" aria-label="刺激輸入：三類刺激與適應層級">2</button>
                 <button class="hotspot" style="--x:52%;--y:53%" data-step="2" aria-label="核心控制中樞：個體與群體的因應過程">3</button>
-                <button class="hotspot" style="--x:38%;--y:27%" data-step="3" aria-label="四個適應模式">4</button>
-                <button class="hotspot" style="--x:47%;--y:38%" data-step="3" aria-label="四大效應器模式與虛線交疊的理論意涵">4</button>
+                <button class="hotspot mode-marker" style="--x:37%;--y:27%" data-step="3" data-mode="0" aria-label="開啟生理—物理模式完整文字">生理</button>
+                <button class="hotspot mode-marker" style="--x:70%;--y:29%" data-step="3" data-mode="1" aria-label="開啟自我概念—團體認同模式完整文字">自我</button>
+                <button class="hotspot mode-marker" style="--x:56%;--y:76%" data-step="3" data-mode="2" aria-label="開啟角色功能模式完整文字">角色</button>
+                <button class="hotspot mode-marker" style="--x:28%;--y:71%" data-step="3" data-mode="3" aria-label="開啟相互依賴模式完整文字">依賴</button>
                 <button class="hotspot" style="--x:82%;--y:63%" data-step="4" aria-label="系統輸出：適應性反應與無效性反應">5</button>
                 <button class="hotspot" style="--x:75%;--y:82%" data-step="4" aria-label="行為與回饋循環">5</button>
               </div>
-              <span class="mode-focus" id="mode-focus" hidden aria-hidden="true"></span>
             </div>
             <div class="figure-caption"><span>圖：Roy 適應模式教學版本</span><a href="assets/roy-model.png" target="_blank" rel="noopener">檢視原圖 ↗</a></div>
           </div>
           <aside class="guide-card" aria-label="圖形分步導讀">
             <div class="guide-top"><span class="eyebrow">五大主題導讀</span><span id="step-count">01 / 05</span></div>
             <div class="step-tabs" role="group" aria-label="選擇導讀主題" id="step-tabs"></div>
-            <div class="guide-body" id="guide-body" aria-live="polite" aria-atomic="true"></div>
+            <div class="guide-body" id="guide-body" tabindex="0" aria-label="完整理論文字閱讀區" aria-live="polite" aria-atomic="true"></div>
             <div class="guide-bottom"><button id="prev-step" class="round-button" aria-label="上一個主題">←</button><span>也可使用鍵盤 ← →</span><button id="next-step" class="round-button" aria-label="下一個主題">→</button></div>
           </aside>
         </div>
-        <p class="reading-note">讀圖提醒：圖面可見的標示、模型概念補充與教學解讀，在導讀中分別註明。</p>
+        <p class="reading-note">四種模式可在圖上或右側逐一點開。完整解說在同一閱讀區呈現，右側長文可捲動。</p>
       </div>
     </section>
 
-    <section class="theory-section wrap" id="theory" aria-labelledby="theory-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / THEORY IN DETAIL</p><h2 id="theory-title">五大主題，完整理論文字。</h2></div><p>展開各節閱讀定義、機制與理論意涵。<br>也可開啟完整文字，一次閱讀或複製。</p></div>
-      <div id="theory-details"></div>
-    </section>
-
     <section class="case-section wrap" id="case" aria-labelledby="case-title">
-      <div class="section-heading"><div><p class="eyebrow">03 / ONE PERSON, FOUR MODES</p><h2 id="case-title">一個改變，四個模式一起動。</h2></div><p>同一位剛做造口的病人，<br>從四個角度看她的適應。</p></div>
+      <div class="section-heading"><div><p class="eyebrow">02 / ONE PERSON, FOUR MODES</p><h2 id="case-title">一個改變，四個模式一起動。</h2></div><p>同一位剛做造口的病人，<br>從四個角度看她的適應。</p></div>
       <div class="case-layout"><div class="case-intro"><span class="case-symbol" aria-hidden="true">↗</span><p class="eyebrow">課堂示例</p><h3>「手術之後，<br>生活都變了。」</h3><p>點選右側模式，觀察同一個情境如何牽動身體、自我、角色與關係。</p><div class="case-footnote">此為個體層面的教學情境。實際評估仍需辨認個案的焦點、情境與殘餘刺激。</div></div><div><div class="case-tabs" role="group" aria-label="選擇適應模式" id="case-tabs"></div><article class="case-detail" id="case-detail" aria-live="polite" aria-atomic="true"></article></div></div>
     </section>
 
     <section class="compare-section" id="compare" aria-labelledby="compare-title"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">04 / TWO WAYS OF SEEING</p><h2 id="compare-title">畫法不同，看見的重點也不同。</h2></div><p>比較的是圖的呈現方式，<br>不是兩個互不相干的理論。</p></div>
+      <div class="section-heading"><div><p class="eyebrow">03 / TWO WAYS OF SEEING</p><h2 id="compare-title">畫法不同，看見的重點也不同。</h2></div><p>比較的是圖的呈現方式，<br>不是兩個互不相干的理論。</p></div>
       <div class="compare-grid"><article class="comparison-card flow-card"><span class="card-index">A / 流程圖</span><div class="flow-art" aria-label="刺激、因應、行為與回饋的概念示意"><span>刺激</span><b>→</b><span>因應</span><b>→</b><span>行為</span><i>↶ 回饋</i></div><h3>看清楚過程</h3><p>步驟與回饋容易追蹤，也方便標出三種刺激。需要留意：線性畫法容易讓人忽略同時發生的互動。</p><small>模型過程的概念示意，非第 22 頁原圖。</small></article><article class="comparison-card circle-card"><span class="card-index">B / 圓形圖</span><div class="circle-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b>整體性</b></div><h3>看見同時發生的關係</h3><p>四個模式重疊、共同連到因應歷程。本頁圖面未明示回饋迴路，也沒有區分三種刺激的標籤。</p><small>圖面沒有標出，不等於理論沒有這些概念。</small></article></div>
       <blockquote class="discussion"><span class="eyebrow">留給課堂的問題</span><p>一個開放、互動的系統，<br>用「輸入」和「輸出」來描述，合不合適？</p><span>沒有一張圖，能把理論說完。</span></blockquote>
     </div></section>
 
-    <section class="check-section wrap" aria-labelledby="check-title"><div class="section-heading"><div><p class="eyebrow">05 / CHECK YOUR UNDERSTANDING</p><h2 id="check-title">從輸入到回饋，串起理論。</h2></div><p>兩個小問題，確認因應機制與行為分類。</p></div><div class="quiz-grid" id="quizzes"></div></section>
+    <section class="check-section wrap" aria-labelledby="check-title"><div class="section-heading"><div><p class="eyebrow">04 / CHECK YOUR UNDERSTANDING</p><h2 id="check-title">從輸入到回饋，串起理論。</h2></div><p>兩個小問題，確認因應機制與行為分類。</p></div><div class="quiz-grid" id="quizzes"></div></section>
 
     <section class="script-banner wrap"><div><p class="eyebrow">TEACHING NOTES</p><h2>把理論詳解帶回課堂。</h2><p>五大主題完整文字，可閱讀、複製或下載。</p></div><div><button class="primary-button" data-open-script>開啟完整文字 ↗</button><a href="lecture.md" download>下載 Markdown 詳解 ↓</a></div></section>
   </main>

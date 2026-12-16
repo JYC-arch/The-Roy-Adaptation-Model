@@ -10,6 +10,7 @@ const cases = [
 const $ = (selector) => document.querySelector(selector);
 let currentStep = 0;
 let currentCase = 0;
+let currentMode = 0;
 let scriptFont = 18;
 let secondsLeft = 180;
 let timerId = null;
@@ -28,15 +29,33 @@ function selectStep(index, updateHash = true) {
   const body = $('#guide-body');
   body.replaceChildren();
   body.append(element('span', `evidence-tag${data.interpretation ? ' interpretation' : ''}`, data.tag), element('h3', '', data.title));
-  data.paragraphs.forEach(text => body.append(element('p', '', text)));
-  body.append(element('div', 'guide-callout', data.callout));
-  const more = element('button', 'detail-link', '閱讀本節完整文字 ↓');
-  more.addEventListener('click', () => {
-    const detail = document.getElementById(`theory-${currentStep + 1}`);
-    detail.open = true;
-    detail.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  });
-  body.append(more);
+  const section = theorySections[currentStep];
+  if (currentStep === 3) {
+    body.append(element('p', '', section.blocks[0].text));
+    const choices = element('div', 'mode-switches');
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', '逐一選擇四種適應模式');
+    section.blocks.slice(1, 5).forEach((block, index) => {
+      const button = element('button', 'mode-choice', block.heading.split('（')[0]);
+      button.dataset.mode = String(index);
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => selectAdaptiveMode(index));
+      choices.append(button);
+    });
+    const detail = element('article', 'mode-detail');
+    detail.id = 'mode-detail';
+    detail.setAttribute('aria-live', 'polite');
+    body.append(choices, detail);
+    const extra = element('details', 'mode-extra');
+    extra.append(element('summary', '', section.blocks[5].heading), element('p', '', section.blocks[5].text), element('aside', 'theory-note', section.note));
+    body.append(extra);
+  } else {
+    section.blocks.forEach(block => {
+      if (block.heading) body.append(element('h4', 'guide-subtitle', block.heading));
+      body.append(element('p', '', block.text));
+    });
+    if (section.note) body.append(element('aside', 'theory-note', section.note));
+  }
   $('#step-count').textContent = `${String(currentStep + 1).padStart(2, '0')} / ${String(steps.length).padStart(2, '0')}`;
   document.querySelectorAll('.step-tab').forEach((button, i) => button.setAttribute('aria-pressed', String(i === currentStep)));
   document.querySelectorAll('.hotspot').forEach(button => {
@@ -46,8 +65,21 @@ function selectStep(index, updateHash = true) {
   });
   $('#prev-step').disabled = currentStep === 0;
   $('#next-step').disabled = currentStep === steps.length - 1;
-  if (currentStep !== 3) $('#mode-focus').hidden = true;
+  if (currentStep === 3) selectAdaptiveMode(currentMode);
+  body.scrollTop = 0;
   if (updateHash) history.replaceState(null, '', `#guide-${currentStep + 1}`);
+}
+
+function selectAdaptiveMode(index) {
+  currentMode = index;
+  const block = theorySections[3].blocks[index + 1];
+  $('#mode-detail').replaceChildren(element('h4', '', block.heading), element('p', '', block.text));
+  document.querySelectorAll('.mode-choice').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  document.querySelectorAll('.mode-marker').forEach(button => {
+    const active = Number(button.dataset.mode) === index;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
 steps.forEach((data, index) => {
@@ -56,7 +88,10 @@ steps.forEach((data, index) => {
   button.addEventListener('click', () => selectStep(index));
   $('#step-tabs').append(button);
 });
-document.querySelectorAll('.hotspot').forEach(button => button.addEventListener('click', () => selectStep(Number(button.dataset.step))));
+document.querySelectorAll('.hotspot').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.mode !== undefined) currentMode = Number(button.dataset.mode);
+  selectStep(Number(button.dataset.step));
+}));
 $('#prev-step').addEventListener('click', () => selectStep(currentStep - 1));
 $('#next-step').addEventListener('click', () => selectStep(currentStep + 1));
 document.addEventListener('keydown', event => {
@@ -106,11 +141,8 @@ function selectCase(index) {
   const show = element('button', 'text-button', '在圖上看這個模式 ↑');
   show.style.cssText = 'font-size:12px;margin-top:16px;color:var(--teal);text-decoration:underline;text-underline-offset:4px';
   show.addEventListener('click', () => {
+    currentMode = index;
     selectStep(3);
-    const focus = $('#mode-focus');
-    focus.style.left = data.x;
-    focus.style.top = data.y;
-    focus.hidden = false;
     $('#explore').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   });
   article.replaceChildren(element('p', 'eyebrow', data.en), element('h3', '', data.quote), element('p', '', data.text), prompt, show);
@@ -142,29 +174,16 @@ quizData.forEach((data, index) => {
 });
 
 theorySections.forEach((section, index) => {
-  const detail = element('details', 'theory-card');
-  detail.id = `theory-${index + 1}`;
-  detail.open = index === 0;
-  const summary = element('summary', 'theory-summary');
-  const heading = element('div', 'theory-heading');
-  heading.append(element('h3', '', section.title), element('span', 'theory-english', section.english));
-  summary.append(element('span', 'theory-number', String(index + 1).padStart(2, '0')), heading, element('span', 'theory-toggle', '+'));
-  const body = element('div', 'theory-prose');
   $('#script-text').append(element('h3', 'script-section-title', `${index + 1}. ${section.title}（${section.english}）`));
   section.blocks.forEach(block => {
-    if (block.heading) body.append(element('h4', '', block.heading));
-    body.append(element('p', '', block.text));
     const paragraph = element('p', '');
     if (block.heading) paragraph.append(element('strong', '', block.heading), document.createElement('br'));
     paragraph.append(document.createTextNode(block.text));
     $('#script-text').append(paragraph);
   });
   if (section.note) {
-    body.append(element('aside', 'theory-note', section.note));
     $('#script-text').append(element('p', 'theory-note', section.note));
   }
-  detail.append(summary, body);
-  $('#theory-details').append(detail);
 });
 document.querySelectorAll('[data-open-script]').forEach(button => button.addEventListener('click', () => $('#script-dialog').showModal()));
 $('#close-script').addEventListener('click', () => $('#script-dialog').close());
@@ -216,6 +235,7 @@ $('#copy-script').addEventListener('click', async () => {
 function loadHash() {
   const match = /^#guide-([1-5])$/.exec(location.hash);
   selectStep(match ? Number(match[1]) - 1 : currentStep, false);
+  if (match) $('#explore').scrollIntoView({behavior:'auto'});
 }
 window.addEventListener('hashchange', loadHash);
 selectCase(0);
