@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#214e43">
+  <meta name="description" content="點選原圖，認識 Roy 適應模式中的刺激、因應歷程、四個適應模式與行為。附完整課堂講稿及造口案例。">
+  <title>把一個人，放回整體裡｜Roy 適應模式互動導讀</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23214e43'/%3E%3Ccircle cx='32' cy='32' r='21' stroke='%23eae9d8' fill='none' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%239cc6b4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#explore">跳至互動導讀</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">◎</span><span>護理理論 <b>・</b> 互動筆記</span></a>
+    <nav aria-label="主要導覽"><a href="#explore">讀圖</a><a href="#case">案例</a><a href="#compare">比較</a><button class="text-button" data-open-script>完整講稿 ↗</button></nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow"><span class="tiny-line"></span> THE ROY ADAPTATION MODEL</p>
+        <h1>把一個人，<br>放回<span>整體</span>裡。</h1>
+        <p class="hero-copy">同一個適應系統，從流程走進圓形。<br>跟著箭頭與四個圓，讀懂人如何回應改變。</p>
+        <div class="hero-actions"><a class="primary-button" href="#explore">開始互動導讀 <span aria-hidden="true">↗</span></a><span class="hero-meta">接在第 22 頁後<br>8 個觀察・建議約 3 分鐘</span></div>
+      </div>
+      <aside class="hero-note"><span class="note-index">01 — 08</span><div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b>人</b></div><p>評估表可以分成四格，<br><strong>我們面對的，始終是同一個人。</strong></p><span class="note-source">Roy & Andrews · 1999</span></aside>
+    </section>
+
+    <section class="explore-section" id="explore" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">01 / READ THE MODEL</p><h2 id="explore-title">從一支箭頭開始讀圖</h2></div><p>點選圖上的標記，或依序閱讀右側導讀。</p></div>
+        <div class="explorer-grid">
+          <div class="figure-card" id="figure-card">
+            <div class="figure-toolbar"><span><i class="live-dot"></i> 1999 圓形模型</span><div><button id="toggle-markers" aria-pressed="true">隱藏標記</button><button id="fullscreen" aria-label="切換圖形全螢幕">全螢幕 ⛶</button></div></div>
+            <div class="diagram" id="diagram">
+              <img src="assets/roy-model.png" width="943" height="960" alt="Roy 人類適應系統圓形圖：刺激進入中央因應歷程；四個互相重疊的適應模式為生理物理、自我概念群體認同、角色功能、相互依賴；兩個行為箭頭向外，外環標有人類系統與適應。">
+              <div class="hotspots" id="hotspots">
+                <button class="hotspot" style="--x:16%;--y:29%" data-step="1" aria-label="刺激：進入系統的改變">1</button>
+                <button class="hotspot" style="--x:52%;--y:53%" data-step="1" aria-label="因應歷程：人的內部如何運作">2</button>
+                <button class="hotspot" style="--x:82%;--y:63%" data-step="2" aria-label="行為：我們可以觀察的反應">3</button>
+                <button class="hotspot" style="--x:38%;--y:27%" data-step="3" aria-label="四個適應模式">4</button>
+                <button class="hotspot" style="--x:47%;--y:38%" data-step="4" aria-label="實線與虛線的教學解讀">5</button>
+                <button class="hotspot" style="--x:75%;--y:82%" data-step="5" aria-label="兩個行為箭頭：圖上沒有分類標示">6</button>
+                <button class="hotspot" style="--x:54%;--y:7%" data-step="6" aria-label="人類系統與外環的適應">7</button>
+              </div>
+              <span class="mode-focus" id="mode-focus" hidden aria-hidden="true"></span>
+            </div>
+            <div class="figure-caption"><span>圖：使用者提供的教學版本</span><a href="assets/roy-model.png" target="_blank" rel="noopener">檢視原圖 ↗</a></div>
+          </div>
+          <aside class="guide-card" aria-label="圖形分步導讀">
+            <div class="guide-top"><span class="eyebrow">圖形導讀</span><span id="step-count">01 / 08</span></div>
+            <div class="step-tabs" role="group" aria-label="選擇導讀主題" id="step-tabs"></div>
+            <div class="guide-body" id="guide-body" aria-live="polite" aria-atomic="true"></div>
+            <div class="guide-bottom"><button id="prev-step" class="round-button" aria-label="上一個主題">←</button><span>也可使用鍵盤 ← →</span><button id="next-step" class="round-button" aria-label="下一個主題">→</button></div>
+          </aside>
+        </div>
+        <p class="reading-note">讀圖提醒：圖面可見的標示、模型概念補充與教學解讀，在導讀中分別註明。</p>
+      </div>
+    </section>
+
+    <section class="case-section wrap" id="case" aria-labelledby="case-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / ONE PERSON, FOUR MODES</p><h2 id="case-title">一個改變，四個模式一起動。</h2></div><p>同一位剛做造口的病人，<br>從四個角度看她的適應。</p></div>
+      <div class="case-layout"><div class="case-intro"><span class="case-symbol" aria-hidden="true">↗</span><p class="eyebrow">課堂示例</p><h3>「手術之後，<br>生活都變了。」</h3><p>點選右側模式，觀察同一個情境如何牽動身體、自我、角色與關係。</p><div class="case-footnote">這是講稿中的教學情境。實際評估仍需辨認個案的焦點、情境與殘餘刺激。</div></div><div><div class="case-tabs" role="group" aria-label="選擇適應模式" id="case-tabs"></div><article class="case-detail" id="case-detail" aria-live="polite" aria-atomic="true"></article></div></div>
+    </section>
+
+    <section class="compare-section" id="compare" aria-labelledby="compare-title"><div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">03 / TWO WAYS OF SEEING</p><h2 id="compare-title">畫法不同，看見的重點也不同。</h2></div><p>比較的是圖的呈現方式，<br>不是兩個互不相干的理論。</p></div>
+      <div class="compare-grid"><article class="comparison-card flow-card"><span class="card-index">A / 流程圖</span><div class="flow-art" aria-label="刺激、因應、行為與回饋的概念示意"><span>刺激</span><b>→</b><span>因應</span><b>→</b><span>行為</span><i>↶ 回饋</i></div><h3>看清楚過程</h3><p>步驟與回饋容易追蹤，也方便標出三種刺激。需要留意：線性畫法容易讓人忽略同時發生的互動。</p><small>依講稿製作的概念示意，非第 22 頁原圖。</small></article><article class="comparison-card circle-card"><span class="card-index">B / 圓形圖</span><div class="circle-art" aria-hidden="true"><i></i><i></i><i></i><i></i><b>整體性</b></div><h3>看見同時發生的關係</h3><p>四個模式重疊、共同連到因應歷程。本頁圖面未明示回饋迴路，也沒有區分三種刺激的標籤。</p><small>圖面沒有標出，不等於理論沒有這些概念。</small></article></div>
+      <blockquote class="discussion"><span class="eyebrow">留給課堂的問題</span><p>一個開放、互動的系統，<br>用「輸入」和「輸出」來描述，合不合適？</p><span>沒有一張圖，能把理論說完。</span></blockquote>
+    </div></section>
+
+    <section class="check-section wrap" aria-labelledby="check-title"><div class="section-heading"><div><p class="eyebrow">04 / CHECK YOUR READING</p><h2 id="check-title">把觀察與解讀分開。</h2></div><p>兩個小問題，確認讀圖的重點。</p></div><div class="quiz-grid" id="quizzes"></div></section>
+
+    <section class="script-banner wrap"><div><p class="eyebrow">TEACHING NOTES</p><h2>把講稿帶回課堂。</h2><p>保留您提供的完整文字，可閱讀、複製或下載。</p></div><div><button class="primary-button" data-open-script>開啟完整講稿 ↗</button><a href="lecture.md" download>下載 Markdown 講稿 ↓</a></div></section>
+  </main>
+  <footer class="site-footer wrap"><div><strong>Roy 適應模式・互動導讀</strong><p>課堂補充教材｜接在第 22 頁之後使用</p></div><details><summary>圖源與閱讀說明</summary><p>原模型：Roy, C., & Andrews, H. A. (1999). <em>The Roy Adaptation Model</em> (2nd ed.). Stamford, CT: Appleton & Lange. 圖像為使用者提供的教學版本；點選標記及中文解說為本網頁新增。</p><p>虛實線的意義、兩個行為箭頭對應適應性／無效反應等說法，屬講稿中的教學解讀；本圖未直接標明。完整講稿保留原文，互動卡片另行提示解讀層次。</p></details><a href="https://github.com/JYC-arch/The-Roy-Adaptation-Model" target="_blank" rel="noopener">GitHub ↗</a></footer>
+  <dialog id="script-dialog" aria-labelledby="script-title"><div class="dialog-header"><div><p class="eyebrow">LECTURE NOTES</p><h2 id="script-title">完整講稿</h2><p>接在第 22 頁之後使用・建議約 3 分鐘</p></div><button class="round-button" id="close-script" aria-label="關閉講稿">×</button></div><div class="script-controls"><div class="timer"><span id="timer" role="timer" aria-label="三分鐘計時器">03:00</span><button id="timer-toggle">開始計時</button><button id="timer-reset">重設</button></div><div><button id="font-down" aria-label="縮小講稿字體">A−</button><button id="font-up" aria-label="放大講稿字體">A＋</button><button id="copy-script">複製講稿</button></div></div><p class="copy-status" id="copy-status" role="status"></p><div id="script-text" class="script-text"></div><div class="dialog-footer"><a href="lecture.md" download>下載 Markdown ↓</a><span>計時器僅供講課參考，閱讀速度可自行調整。</span></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="noscript">請開啟 JavaScript 使用互動導讀；也可以直接<a href="lecture.md">閱讀完整講稿</a>。</p></noscript>
+</body>
+</html>
